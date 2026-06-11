@@ -1,0 +1,140 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { SiteNav } from "@/components/SiteNav";
+import { SiteFooter } from "@/components/SiteFooter";
+import { store } from "@/lib/store";
+import type { User, Enrollment } from "@/lib/types";
+
+export const Route = createFileRoute("/admin")({
+  head: () => ({ meta: [{ title: "Admin Panel — Charvex Global" }] }),
+  component: AdminPanel,
+});
+
+function AdminPanel() {
+  const [users, setUsers] = useState<User[]>([]);
+  const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
+
+  useEffect(() => {
+    const refresh = () => {
+      setUsers(store.getUsers());
+      setEnrollments(store.getEnrollments());
+    };
+    refresh();
+    window.addEventListener("charvex:change", refresh);
+    return () => window.removeEventListener("charvex:change", refresh);
+  }, []);
+
+  const revenue = enrollments.filter((e) => e.paid).reduce((s, e) => s + e.fee, 0);
+  const active = enrollments.filter((e) => e.paid && !e.completed).length;
+  const completed = enrollments.filter((e) => e.completed).length;
+
+  function updateDates(e: Enrollment, field: "startDate" | "endDate", value: string) {
+    store.saveEnrollment({ ...e, [field]: new Date(value).toISOString() });
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <SiteNav />
+      <div className="mx-auto max-w-7xl px-6 py-12">
+        <header className="mb-12">
+          <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Internal</span>
+          <h1 className="mt-2 font-display text-4xl font-bold">Admin Panel</h1>
+          <p className="text-brand-muted text-sm mt-1">Manage students, enrollments, and program dates.</p>
+        </header>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+          <Stat k="Total Students" v={users.length.toString()} />
+          <Stat k="Active Interns" v={active.toString()} />
+          <Stat k="Completed" v={completed.toString()} />
+          <Stat k="Revenue" v={`₹${revenue.toLocaleString("en-IN")}`} />
+        </div>
+
+        <section className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+            <h2 className="font-display text-lg font-bold">Enrollments</h2>
+            <span className="text-xs text-brand-muted">{enrollments.length} total</span>
+          </div>
+          {enrollments.length === 0 ? (
+            <div className="p-10 text-center text-sm text-brand-muted">No enrollments yet.</div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-brand-muted">
+                  <tr>
+                    <th className="text-left p-3">Internship ID</th>
+                    <th className="text-left p-3">Student</th>
+                    <th className="text-left p-3">Domain</th>
+                    <th className="text-left p-3">Dur</th>
+                    <th className="text-left p-3">Start</th>
+                    <th className="text-left p-3">End</th>
+                    <th className="text-left p-3">Fee</th>
+                    <th className="text-left p-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {enrollments.map((e) => {
+                    const u = users.find((x) => x.id === e.userId);
+                    return (
+                      <tr key={e.id} className="hover:bg-slate-50">
+                        <td className="p-3 font-mono text-xs">{e.internshipId}</td>
+                        <td className="p-3">{u?.fullName ?? "—"}<div className="text-[10px] text-brand-muted">{u?.email}</div></td>
+                        <td className="p-3">{e.domain}</td>
+                        <td className="p-3">{e.durationMonths}m</td>
+                        <td className="p-3">
+                          <input type="date" defaultValue={e.startDate.slice(0, 10)}
+                            onChange={(ev) => updateDates(e, "startDate", ev.target.value)}
+                            className="text-xs border border-slate-200 rounded px-2 py-1" />
+                        </td>
+                        <td className="p-3">
+                          <input type="date" defaultValue={e.endDate.slice(0, 10)}
+                            onChange={(ev) => updateDates(e, "endDate", ev.target.value)}
+                            className="text-xs border border-slate-200 rounded px-2 py-1" />
+                        </td>
+                        <td className="p-3 font-semibold">₹{e.fee.toLocaleString("en-IN")}</td>
+                        <td className="p-3">
+                          <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded ${
+                            e.completed ? "bg-emerald-50 text-emerald-700" :
+                            e.paid ? "bg-sky-50 text-brand-accent" : "bg-red-50 text-red-600"
+                          }`}>
+                            {e.completed ? "Completed" : e.paid ? "Active" : "Unpaid"}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        <section className="bg-white rounded-2xl border border-slate-200 mt-8 p-6">
+          <h2 className="font-display text-lg font-bold mb-4">Registered Students</h2>
+          {users.length === 0 ? (
+            <p className="text-sm text-brand-muted">No registrations yet.</p>
+          ) : (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {users.map((u) => (
+                <div key={u.id} className="rounded-lg border border-slate-100 p-4">
+                  <div className="font-bold">{u.fullName}</div>
+                  <div className="text-xs text-brand-muted">{u.email}</div>
+                  <div className="text-[10px] text-brand-muted mt-1">{u.mobile}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+      <SiteFooter />
+    </div>
+  );
+}
+
+function Stat({ k, v }: { k: string; v: string }) {
+  return (
+    <div className="bg-white rounded-2xl border border-slate-200 p-5">
+      <div className="text-[10px] font-bold uppercase tracking-widest text-brand-muted">{k}</div>
+      <div className="mt-2 font-display text-2xl font-extrabold">{v}</div>
+    </div>
+  );
+}
