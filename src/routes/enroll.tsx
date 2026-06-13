@@ -132,7 +132,7 @@ function EnrollPage() {
             )}
 
             {step === 3 && (
-              <Section title="Choose Your Domain" sub="We provide internship + career guidance.">
+              <Section title="Duration & Mode" sub="We provide internship + career guidance.">
                 <Label>Internship Duration</Label>
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8">
                   {([3, 4, 6, 9, 12] as const).map((m) => (
