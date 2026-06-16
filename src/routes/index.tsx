@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
-import { FEES } from "@/lib/types";
+
 import heroImg from "@/assets/hero.jpg";
 
 export const Route = createFileRoute("/")({
@@ -81,26 +82,8 @@ function Home() {
       </section>
 
       {/* Fees */}
-      <section className="py-24 bg-white">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-12 flex items-end justify-between">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Transparent Pricing</span>
-              <h2 className="mt-2 font-display text-3xl font-bold">Choose Your Duration</h2>
-            </div>
-            <Link to="/enroll" className="text-sm font-bold text-brand-accent hover:underline">Enroll now →</Link>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-            {([3, 4, 6, 9, 12] as const).map((m) => (
-              <div key={m} className="rounded-2xl border border-slate-200 bg-white p-6 hover:border-brand-accent hover:shadow-lg transition-all">
-                <div className="text-xs font-bold uppercase tracking-widest text-brand-muted">{m} Months</div>
-                <div className="mt-4 font-display text-3xl font-extrabold">₹{FEES[m].toLocaleString("en-IN")}</div>
-                <div className="mt-2 text-xs text-brand-muted">Internship + Mentorship + Certification</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <InternshipsSection />
+
 
       <SiteFooter />
     </div>
@@ -122,3 +105,109 @@ const STEPS = [
   { t: "Configure Program", d: "Pick your education, branch, domain, duration and mode." },
   { t: "Pay & Begin", d: "Get your offer letter, mentorship schedule, and dashboard access." },
 ];
+
+type Internship = {
+  title: string;
+  category: "Development" | "Data" | "Design" | "Marketing" | "AI/ML";
+  tag?: string;
+  skills: string[];
+  slug: string;
+};
+
+const INTERNSHIPS: Internship[] = [
+  { title: "Full Stack Web Development", category: "Development", tag: "Most Popular", skills: ["HTML", "CSS", "JavaScript", "React", "Node.js", "MongoDB"], slug: "full-stack" },
+  { title: "Data Science", category: "Data", tag: "Trending", skills: ["Python", "Pandas", "NumPy", "Matplotlib", "Scikit-learn", "SQL"], slug: "data-science" },
+  { title: "Digital Marketing", category: "Marketing", tag: "Most Demanded", skills: ["Google Ads", "Facebook Ads", "SEO", "Analytics", "Email", "Content"], slug: "digital-marketing" },
+  { title: "Python Development", category: "AI/ML", tag: "Trending", skills: ["Python", "TensorFlow", "PyTorch", "Scikit-learn", "Flask", "FastAPI"], slug: "python-dev" },
+  { title: "UX/UI Designer", category: "Design", tag: "Most Popular", skills: ["Figma", "Adobe XD", "Sketch", "InVision", "Prototyping", "Research"], slug: "ux-ui" },
+  { title: "Data Analyst", category: "Data", tag: "Most Demanded", skills: ["Excel", "SQL", "Power BI", "Tableau", "Python", "Statistics"], slug: "data-analyst" },
+  { title: "Java Programming", category: "Development", skills: ["Java", "OOP", "Data Structures", "Algorithms", "Spring", "JDBC"], slug: "java" },
+  { title: "Business Analyst", category: "Data", skills: ["Excel", "SQL", "Power BI", "Tableau", "Requirements", "Agile"], slug: "business-analyst" },
+];
+
+const FILTERS = ["All", "Development", "Data", "Design", "Marketing", "AI/ML"] as const;
+
+function InternshipsSection() {
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
+  const list = useMemo(
+    () => (filter === "All" ? INTERNSHIPS : INTERNSHIPS.filter((i) => i.category === filter)),
+    [filter]
+  );
+
+  return (
+    <section className="py-24 bg-white">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mb-8">
+          <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Our Programs</span>
+          <h2 className="mt-2 font-display text-3xl font-bold">{list.length} Internships Available</h2>
+          <p className="mt-2 text-brand-muted">Discover the perfect course to advance your career.</p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 mb-10">
+          <span className="text-xs font-bold uppercase tracking-widest text-brand-muted mr-2">Filter by:</span>
+          {FILTERS.map((f) => (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold border transition-all ${
+                filter === f
+                  ? "bg-obsidian text-white border-obsidian"
+                  : "bg-white text-brand-muted border-slate-200 hover:border-brand-accent hover:text-obsidian"
+              }`}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {list.map((i) => (
+            <article
+              key={i.slug}
+              className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-brand-accent hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col"
+            >
+              <div className="flex items-center gap-2 mb-4">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-50 text-red-600 text-[10px] font-bold uppercase tracking-wider">
+                  <span className="size-1.5 rounded-full bg-red-500 animate-pulse" />
+                  Live
+                </span>
+                {i.tag && (
+                  <span className="px-2 py-0.5 rounded-full bg-sky-50 text-brand-accent text-[10px] font-bold uppercase tracking-wider">
+                    {i.tag}
+                  </span>
+                )}
+              </div>
+
+              <h3 className="font-display text-lg font-bold text-obsidian leading-snug">{i.title}</h3>
+              <p className="mt-2 text-xs text-brand-muted">Best {i.title} internship in India</p>
+
+              <div className="mt-5">
+                <div className="text-[10px] font-bold uppercase tracking-widest text-brand-muted mb-2">What you'll learn</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {i.skills.slice(0, 4).map((s) => (
+                    <span key={s} className="px-2 py-1 rounded-md bg-slate-100 text-obsidian text-[11px] font-semibold">
+                      {s}
+                    </span>
+                  ))}
+                  {i.skills.length > 4 && (
+                    <span className="px-2 py-1 rounded-md bg-slate-50 text-brand-muted text-[11px] font-semibold">
+                      +{i.skills.length - 4} more
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <Link
+                to="/enroll"
+                className="mt-6 inline-flex items-center justify-center gap-1 rounded-lg bg-obsidian text-white text-xs font-bold py-2.5 group-hover:bg-brand-accent transition-colors"
+              >
+                Explore Internship →
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
