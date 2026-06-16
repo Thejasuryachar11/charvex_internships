@@ -288,7 +288,7 @@ function ProgramDetail() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            {program.skills.map((s) => (
+            {program.skills.map((s: string) => (
               <span key={s} className="px-4 py-2 rounded-lg bg-white border border-slate-200 text-sm font-semibold text-obsidian">
                 {s}
               </span>
