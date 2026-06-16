@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
-import { FEES } from "@/lib/types";
+
 import heroImg from "@/assets/hero.jpg";
 
 export const Route = createFileRoute("/")({
