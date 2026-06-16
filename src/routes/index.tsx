@@ -82,26 +82,8 @@ function Home() {
       </section>
 
       {/* Fees */}
-      <section className="py-24 bg-white">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-12 flex items-end justify-between">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Transparent Pricing</span>
-              <h2 className="mt-2 font-display text-3xl font-bold">Choose Your Duration</h2>
-            </div>
-            <Link to="/enroll" className="text-sm font-bold text-brand-accent hover:underline">Enroll now →</Link>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-            {([3, 4, 6, 9, 12] as const).map((m) => (
-              <div key={m} className="rounded-2xl border border-slate-200 bg-white p-6 hover:border-brand-accent hover:shadow-lg transition-all">
-                <div className="text-xs font-bold uppercase tracking-widest text-brand-muted">{m} Months</div>
-                <div className="mt-4 font-display text-3xl font-extrabold">₹{FEES[m].toLocaleString("en-IN")}</div>
-                <div className="mt-2 text-xs text-brand-muted">Internship + Mentorship + Certification</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <InternshipsSection />
+
 
       <SiteFooter />
     </div>
