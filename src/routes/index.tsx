@@ -44,10 +44,19 @@ function Home() {
                 View Domains
               </Link>
             </div>
-            <div className="mt-12 grid grid-cols-3 gap-6 max-w-md">
-              <Stat n="30 Q" l="Aptitude Test" />
-              <Stat n="25/30" l="Passing Mark" />
-              <Stat n="3–12 mo" l="Programs" />
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-brand-muted">
+              <div className="flex items-center gap-2">
+                <svg className="size-4 text-brand-accent" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 11.6l6.3-6.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>
+                ISO-aligned Certification
+              </div>
+              <div className="flex items-center gap-2">
+                <svg className="size-4 text-brand-accent" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 11.6l6.3-6.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>
+                1-on-1 Weekly Mentorship
+              </div>
+              <div className="flex items-center gap-2">
+                <svg className="size-4 text-brand-accent" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 11.6l6.3-6.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>
+                Placement Guidance
+              </div>
             </div>
           </div>
           <div className="mt-16 lg:mt-0 lg:w-1/2">
