@@ -114,7 +114,7 @@ type Internship = {
   slug: string;
 };
 
-type Cat = "Development" | "Data" | "Design" | "Marketing" | "AI/ML" | "Cloud & DevOps" | "Cyber Security" | "Management" | "Mentorship";
+
 
 const INTERNSHIPS: Internship[] = [
   { title: "Full Stack Development", category: "Development", tag: "Most Popular", skills: ["HTML", "CSS", "JavaScript", "React", "Node.js", "MongoDB"], slug: "full-stack" },
