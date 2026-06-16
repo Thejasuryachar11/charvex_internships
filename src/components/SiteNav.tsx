@@ -37,7 +37,7 @@ export function SiteNav() {
         <div className="hidden md:flex items-center gap-8">
           <Link to="/" className="text-sm font-medium text-brand-muted hover:text-obsidian transition-colors" activeOptions={{ exact: true }} activeProps={{ className: "text-obsidian" }}>Home</Link>
           <Link to="/quiz" className="text-sm font-medium text-brand-muted hover:text-obsidian transition-colors" activeProps={{ className: "text-obsidian" }}>Assessment</Link>
-          <Link to="/enroll" className="text-sm font-medium text-brand-muted hover:text-obsidian transition-colors" activeProps={{ className: "text-obsidian" }}>Programs</Link>
+          <Link to="/programs" className="text-sm font-medium text-brand-muted hover:text-obsidian transition-colors" activeProps={{ className: "text-obsidian" }}>Programs</Link>
           {user && (
             <Link to="/dashboard" className="text-sm font-medium text-brand-muted hover:text-obsidian transition-colors" activeProps={{ className: "text-obsidian" }}>Dashboard</Link>
           )}

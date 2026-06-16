@@ -220,7 +220,8 @@ function InternshipsSection() {
               </div>
 
               <Link
-                to="/enroll"
+                to="/programs/$slug"
+                params={{ slug: i.slug }}
                 className="mt-6 inline-flex items-center justify-center gap-1 rounded-lg bg-obsidian text-white text-xs font-bold py-2.5 group-hover:bg-brand-accent transition-colors"
               >
                 Explore Internship →
