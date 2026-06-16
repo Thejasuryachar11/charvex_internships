@@ -108,24 +108,37 @@ const STEPS = [
 
 type Internship = {
   title: string;
-  category: "Development" | "Data" | "Design" | "Marketing" | "AI/ML";
+  category: "Development" | "Data" | "Design" | "Marketing" | "AI/ML" | "Cloud & DevOps" | "Cyber Security" | "Management" | "Mentorship";
   tag?: string;
   skills: string[];
   slug: string;
 };
 
+
+
 const INTERNSHIPS: Internship[] = [
-  { title: "Full Stack Web Development", category: "Development", tag: "Most Popular", skills: ["HTML", "CSS", "JavaScript", "React", "Node.js", "MongoDB"], slug: "full-stack" },
+  { title: "Full Stack Development", category: "Development", tag: "Most Popular", skills: ["HTML", "CSS", "JavaScript", "React", "Node.js", "MongoDB"], slug: "full-stack" },
+  { title: "Frontend Development", category: "Development", skills: ["HTML", "CSS", "JavaScript", "React", "Tailwind", "TypeScript"], slug: "frontend" },
+  { title: "Backend Development", category: "Development", skills: ["Node.js", "Express", "REST APIs", "MongoDB", "PostgreSQL", "Auth"], slug: "backend" },
+  { title: "Python Development", category: "Development", tag: "Trending", skills: ["Python", "Flask", "FastAPI", "Django", "REST", "OOP"], slug: "python-dev" },
+  { title: "Java Development", category: "Development", skills: ["Java", "OOP", "Data Structures", "Spring", "JDBC", "Maven"], slug: "java-dev" },
   { title: "Data Science", category: "Data", tag: "Trending", skills: ["Python", "Pandas", "NumPy", "Matplotlib", "Scikit-learn", "SQL"], slug: "data-science" },
-  { title: "Digital Marketing", category: "Marketing", tag: "Most Demanded", skills: ["Google Ads", "Facebook Ads", "SEO", "Analytics", "Email", "Content"], slug: "digital-marketing" },
-  { title: "Python Development", category: "AI/ML", tag: "Trending", skills: ["Python", "TensorFlow", "PyTorch", "Scikit-learn", "Flask", "FastAPI"], slug: "python-dev" },
-  { title: "UX/UI Designer", category: "Design", tag: "Most Popular", skills: ["Figma", "Adobe XD", "Sketch", "InVision", "Prototyping", "Research"], slug: "ux-ui" },
-  { title: "Data Analyst", category: "Data", tag: "Most Demanded", skills: ["Excel", "SQL", "Power BI", "Tableau", "Python", "Statistics"], slug: "data-analyst" },
-  { title: "Java Programming", category: "Development", skills: ["Java", "OOP", "Data Structures", "Algorithms", "Spring", "JDBC"], slug: "java" },
-  { title: "Business Analyst", category: "Data", skills: ["Excel", "SQL", "Power BI", "Tableau", "Requirements", "Agile"], slug: "business-analyst" },
+  { title: "Data Analytics", category: "Data", tag: "Most Demanded", skills: ["Excel", "SQL", "Power BI", "Tableau", "Python", "Statistics"], slug: "data-analytics" },
+  { title: "AI & Machine Learning", category: "AI/ML", tag: "Trending", skills: ["Python", "TensorFlow", "PyTorch", "Scikit-learn", "NLP", "Deep Learning"], slug: "ai-ml" },
+  { title: "Cloud Computing", category: "Cloud & DevOps", skills: ["AWS", "Azure", "GCP", "Docker", "Linux", "Networking"], slug: "cloud" },
+  { title: "DevOps", category: "Cloud & DevOps", skills: ["Docker", "Kubernetes", "CI/CD", "Jenkins", "Terraform", "AWS"], slug: "devops" },
+  { title: "Cyber Security", category: "Cyber Security", tag: "Most Demanded", skills: ["Network Security", "Ethical Hacking", "Linux", "Cryptography", "OWASP", "SOC"], slug: "cyber-security" },
+  { title: "UI/UX Design", category: "Design", tag: "Most Popular", skills: ["Figma", "Adobe XD", "Sketch", "Prototyping", "Research", "Wireframing"], slug: "ui-ux" },
+  { title: "Digital Marketing", category: "Marketing", tag: "Most Demanded", skills: ["Google Ads", "Meta Ads", "SEO", "Analytics", "Email", "Content"], slug: "digital-marketing" },
+  { title: "Human Resources (HR)", category: "Management", skills: ["Recruitment", "Onboarding", "HRMS", "Payroll", "Policy", "Engagement"], slug: "hr" },
+  { title: "Finance", category: "Management", skills: ["Accounting", "Excel", "Financial Modeling", "Valuation", "Tally", "Audit"], slug: "finance" },
+  { title: "Marketing Management", category: "Management", skills: ["Strategy", "Branding", "Market Research", "CRM", "Campaigns", "Analytics"], slug: "marketing-mgmt" },
+  { title: "Business Development", category: "Management", skills: ["Sales", "Lead Gen", "CRM", "Negotiation", "B2B", "Strategy"], slug: "bd" },
+  { title: "Entrepreneurship", category: "Management", skills: ["Ideation", "Business Model", "Fundraising", "GTM", "Operations", "Leadership"], slug: "entrepreneurship" },
+  { title: "Mentorship Program", category: "Mentorship", tag: "1-on-1", skills: ["Career Guidance", "Resume", "LinkedIn", "Interview Prep", "Roadmap", "Soft Skills"], slug: "mentorship" },
 ];
 
-const FILTERS = ["All", "Development", "Data", "Design", "Marketing", "AI/ML"] as const;
+const FILTERS = ["All", "Development", "Data", "AI/ML", "Cloud & DevOps", "Cyber Security", "Design", "Marketing", "Management", "Mentorship"] as const;
 
 function InternshipsSection() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
