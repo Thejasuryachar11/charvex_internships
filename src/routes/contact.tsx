@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import contactBanner from "@/assets/contact-banner.jpg";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -45,6 +46,14 @@ function ContactPage() {
         <p className="mt-4 text-brand-muted max-w-2xl">
           Questions about programs, enrollment, or partnerships? Send us a message and our team will reply within 1 business day.
         </p>
+        <img
+          src={contactBanner}
+          alt="Workspace with laptop and contact form"
+          width={1600}
+          height={640}
+          loading="lazy"
+          className="mt-10 w-full aspect-[5/2] object-cover rounded-2xl shadow-xl ring-1 ring-black/5"
+        />
 
         <div className="mt-12 grid md:grid-cols-3 gap-10">
           <aside className="md:col-span-1 space-y-6 text-sm">

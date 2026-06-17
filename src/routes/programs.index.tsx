@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { INTERNSHIPS, FILTERS } from "@/lib/internships";
+import programsBanner from "@/assets/programs-banner.jpg";
 
 export const Route = createFileRoute("/programs/")({
   head: () => ({
@@ -28,12 +29,22 @@ function ProgramsPage() {
       <SiteNav />
 
       <header className="bg-white pt-20 pb-12 border-b border-slate-200">
-        <div className="mx-auto max-w-7xl px-6">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Our Programs</span>
-          <h1 className="mt-2 font-display text-4xl lg:text-5xl font-extrabold">All Internship Programs</h1>
-          <p className="mt-3 text-brand-muted max-w-2xl">
-            Explore our full catalog of industry-recognized internships. Each program includes weekly mentorship, real projects, and verified certification.
-          </p>
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Our Programs</span>
+            <h1 className="mt-2 font-display text-4xl lg:text-5xl font-extrabold">All Internship Programs</h1>
+            <p className="mt-3 text-brand-muted max-w-2xl">
+              Explore our full catalog of industry-recognized internships. Each program includes weekly mentorship, real projects, and verified certification.
+            </p>
+          </div>
+          <img
+            src={programsBanner}
+            alt="Mentor guiding interns in a modern office"
+            width={1600}
+            height={900}
+            loading="lazy"
+            className="w-full aspect-[16/10] object-cover rounded-2xl shadow-xl ring-1 ring-black/5"
+          />
         </div>
       </header>
 
