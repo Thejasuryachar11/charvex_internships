@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import logo from "@/assets/charvex-logo.png.asset.json";
 
 export function SiteFooter() {
   return (
@@ -8,7 +9,7 @@ export function SiteFooter() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <div className="size-8 rounded-sm bg-white flex items-center justify-center text-obsidian font-bold text-sm font-display">C</div>
+              <img src={logo.url} alt="Charvex Global" className="h-9 w-auto bg-white rounded-sm p-1" />
               <span className="font-display text-base font-bold tracking-tight">CHARVEX GLOBAL LLP</span>
             </div>
             <p className="text-xs text-white/60 leading-relaxed mb-4">
