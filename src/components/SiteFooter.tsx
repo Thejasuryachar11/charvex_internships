@@ -75,15 +75,10 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="mt-12 pt-8 border-t border-white/10 flex justify-center">
           <p className="text-[10px] font-medium text-white/40 uppercase tracking-widest">
             © {new Date().getFullYear()} Charvex Global LLP · All Rights Reserved
           </p>
-          <div className="flex gap-6 text-[10px] font-bold uppercase tracking-wider text-white/60">
-            <Link to="/terms" className="hover:text-white transition-colors">Terms</Link>
-            <Link to="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-            <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>
-          </div>
         </div>
       </div>
     </footer>
