@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { INTERNSHIPS, FILTERS } from "@/lib/internships";
+import programsBanner from "@/assets/programs-banner.jpg";
 
 export const Route = createFileRoute("/programs/")({
   head: () => ({
