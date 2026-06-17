@@ -2,6 +2,7 @@ import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { store } from "@/lib/store";
 import type { User } from "@/lib/types";
+import logo from "@/assets/charvex-logo.png.asset.json";
 
 export function SiteNav() {
   const [user, setUser] = useState<User | null>(null);
