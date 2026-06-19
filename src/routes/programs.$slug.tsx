@@ -2,6 +2,10 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getInternship, INTERNSHIPS } from "@/lib/internships";
+import mentorshipImg from "@/assets/program-mentorship.jpg";
+import projectsImg from "@/assets/program-projects.jpg";
+import certificateImg from "@/assets/program-certificate.jpg";
+import successImg from "@/assets/program-success.jpg";
 
 export const Route = createFileRoute("/programs/$slug")({
   head: ({ params }) => {
@@ -45,59 +49,6 @@ export const Route = createFileRoute("/programs/$slug")({
   component: ProgramDetail,
 });
 
-const PLANS = [
-  {
-    name: "BASIC",
-    duration: "2 Months Program",
-    price: "₹800",
-    highlight: false,
-    features: [
-      "6 – 8 Real Time Projects with industry partners",
-      "Offer Letter with verified sign, stamp & company seal",
-      "Internship Certificate with verified sign & stamp",
-      "4 Step Framework Bootcamp",
-      "Mon–Fri daily 1 Hr Live Project Doubt Session",
-      "College and background verification",
-      "LMS Access",
-    ],
-  },
-  {
-    name: "STANDARD",
-    duration: "3 Months Program",
-    price: "₹1,800",
-    highlight: true,
-    features: [
-      "6 – 8 Real Time Projects with industry partners",
-      "1 Major Project with Voyage",
-      "Offer Letter, Certificate & seal",
-      "4 Step Framework Bootcamp",
-      "Mon–Fri daily 1 Hr Live Project Doubt Session",
-      "Self Paced learning complimentary",
-      "Placement Assistance from Day 1",
-      "Letter of Recommendation",
-      "LMS Access",
-    ],
-  },
-  {
-    name: "PREMIUM",
-    duration: "6 Months Program",
-    price: "₹2,500",
-    highlight: false,
-    features: [
-      "6 – 8 Real Time Projects + 3 Major Projects",
-      "Offer Letter, Certificate & Experience Certificate",
-      "4 Step Framework Bootcamp",
-      "Daily Live Project Doubt Session",
-      "Placement Assistance from Day 1",
-      "Letter of Recommendation",
-      "Unlimited Mock Interviews",
-      "Monthly Progress Evaluation",
-      "1-on-1 Industry Expert Support",
-      "Stipend up to ₹15,000",
-      "Job Referrals & Placement Community",
-    ],
-  },
-];
 
 const STEPS = [
   { t: "Register for CAT", d: "Sign up for the Charvex Common Aptitude Test (CAT) — it's free." },
@@ -280,50 +231,84 @@ function ProgramDetail() {
       {/* Learn By Doing — skills */}
       <section className="py-24 bg-slate-50 border-y border-slate-200">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Learn By Doing</span>
-            <h2 className="mt-2 font-display text-3xl font-bold">Skills you'll master</h2>
-            <p className="mt-2 text-brand-muted max-w-2xl">
-              Transform your learning into real-world impact. Gain hands-on experience by working on practical projects and master the essential skills of {program.title}.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            {program.skills.map((s: string) => (
-              <span key={s} className="px-4 py-2 rounded-lg bg-white border border-slate-200 text-sm font-semibold text-obsidian">
-                {s}
-              </span>
-            ))}
+          <div className="grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Learn By Doing</span>
+              <h2 className="mt-2 font-display text-3xl font-bold">Skills you'll master</h2>
+              <p className="mt-3 text-brand-muted max-w-2xl">
+                Transform your learning into real-world impact. Gain hands-on experience by working on practical projects and master the essential skills of {program.title}.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {program.skills.map((s: string) => (
+                  <span key={s} className="px-4 py-2 rounded-lg bg-white border border-slate-200 text-sm font-semibold text-obsidian">
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <img
+              src={mentorshipImg}
+              alt="Mentor guiding intern at laptop"
+              width={1280}
+              height={800}
+              loading="lazy"
+              className="w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+            />
           </div>
         </div>
       </section>
+
 
       {/* Highlights */}
       <section className="py-24 bg-white">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">{program.title} Internship Highlights</span>
-            <h2 className="mt-2 font-display text-3xl font-bold">What you'll get hands-on with</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {HIGHLIGHTS_GENERIC.map((h) => (
-              <div key={h.t} className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-                <h3 className="font-display font-bold text-lg">{h.t}</h3>
-                <p className="mt-2 text-sm text-brand-muted leading-relaxed">{h.d}</p>
+          <div className="grid lg:grid-cols-[1fr_1.2fr] gap-12 items-start">
+            <div className="lg:sticky lg:top-24">
+              <img
+                src={projectsImg}
+                alt="Interns collaborating on real projects"
+                width={1280}
+                height={800}
+                loading="lazy"
+                className="w-full aspect-[5/4] object-cover rounded-2xl shadow-xl shadow-slate-200"
+              />
+            </div>
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">{program.title} Internship Highlights</span>
+              <h2 className="mt-2 font-display text-3xl font-bold">What you'll get hands-on with</h2>
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {HIGHLIGHTS_GENERIC.map((h) => (
+                  <div key={h.t} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                    <h3 className="font-display font-bold text-lg">{h.t}</h3>
+                    <p className="mt-2 text-sm text-brand-muted leading-relaxed">{h.d}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
+
       {/* Certificates */}
       <section className="py-24 bg-slate-50 border-y border-slate-200">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Program Certificates</span>
-            <h2 className="mt-2 font-display text-3xl font-bold">Earn industry-recognized credentials</h2>
-            <p className="mt-2 text-brand-muted max-w-2xl">
-              Upon successful completion, you'll receive official certificates that validate your expertise and make your resume and LinkedIn profile stand out.
-            </p>
+          <div className="mb-12 grid lg:grid-cols-[1fr_1fr] gap-10 items-end">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Program Certificates</span>
+              <h2 className="mt-2 font-display text-3xl font-bold">Earn industry-recognized credentials</h2>
+              <p className="mt-3 text-brand-muted max-w-xl">
+                Upon successful completion, you'll receive official certificates that validate your expertise and make your resume and LinkedIn profile stand out.
+              </p>
+            </div>
+            <img
+              src={certificateImg}
+              alt="Internship certificate with seal"
+              width={1280}
+              height={800}
+              loading="lazy"
+              className="w-full aspect-[16/10] object-cover rounded-2xl shadow-xl shadow-slate-200"
+            />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {CERTS.map((c) => (
@@ -377,65 +362,52 @@ function ProgramDetail() {
         </div>
       </section>
 
-      {/* Pricing */}
+      {/* Why Charvex CTA with image */}
       <section className="py-24 bg-white">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="text-center mb-12">
-            <div className="inline-block px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold uppercase tracking-widest mb-4">
-              Limited Time Offer — Save up to 80%
-            </div>
-            <h2 className="font-display text-3xl lg:text-4xl font-bold">Choose Your Perfect Internship Plan</h2>
-            <p className="mt-3 text-brand-muted max-w-2xl mx-auto">
-              Invest in your future with our industry-recognized programs. Join thousands of successful interns.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-            {PLANS.map((p) => (
-              <div
-                key={p.name}
-                className={`relative rounded-2xl border p-6 flex flex-col ${
-                  p.highlight
-                    ? "border-brand-accent bg-white shadow-2xl shadow-sky-100 md:scale-105"
-                    : "border-slate-200 bg-white"
-                }`}
-              >
-                {p.highlight && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-brand-accent text-white text-[10px] font-bold uppercase tracking-widest">
-                    Most Popular
-                  </div>
-                )}
-                <div className="text-xs font-bold uppercase tracking-widest text-brand-accent">{p.name}</div>
-                <div className="mt-1 text-sm text-brand-muted">{p.duration}</div>
-                <div className="mt-4 font-display text-4xl font-extrabold">{p.price}</div>
-                <div className="text-xs text-brand-muted">One-time payment • No hidden fees</div>
-
-                <ul className="mt-6 space-y-2.5 text-sm text-obsidian flex-1">
-                  {p.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2">
-                      <svg className="size-4 text-brand-accent shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 11.6l6.3-6.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  to="/quiz"
-                  className={`mt-6 inline-flex items-center justify-center rounded-lg py-3 text-sm font-bold transition-colors ${
-                    p.highlight ? "bg-brand-accent text-white hover:bg-sky-700" : "bg-obsidian text-white hover:bg-slate-800"
-                  }`}
-                >
-                  Get Started Now →
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="order-2 lg:order-1">
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Why Charvex</span>
+              <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">Built to launch your career, not just fill your résumé</h2>
+              <p className="mt-4 text-brand-muted leading-relaxed">
+                Every {program.title} intern works directly with a mentor on production-grade projects, gets continuous feedback, and finishes the program with a portfolio, a verified certificate, and access to our hiring network.
+              </p>
+              <ul className="mt-6 space-y-3 text-sm">
+                {[
+                  "Industry-aligned curriculum updated quarterly",
+                  "Dedicated mentor + weekly 1-on-1 reviews",
+                  "Portfolio-ready capstone projects",
+                  "Resume, LinkedIn & interview coaching",
+                ].map((b) => (
+                  <li key={b} className="flex items-start gap-3">
+                    <svg className="size-5 text-brand-accent shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 11.6l6.3-6.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link to="/quiz" className="rounded-lg bg-brand-accent px-7 py-3.5 font-bold text-white shadow-xl shadow-sky-200 hover:bg-sky-700 transition-all">
+                  Take the Aptitude Test
+                </Link>
+                <Link to="/programs" className="rounded-lg border border-slate-200 px-7 py-3.5 font-bold text-obsidian hover:bg-slate-50 transition-all">
+                  Browse All Programs
                 </Link>
               </div>
-            ))}
+            </div>
+            <div className="order-1 lg:order-2">
+              <img
+                src={successImg}
+                alt="Successful Charvex intern with laptop and certificate"
+                width={1280}
+                height={800}
+                loading="lazy"
+                className="w-full aspect-[4/3] object-cover rounded-2xl shadow-2xl shadow-slate-200"
+              />
+            </div>
           </div>
-
-          <p className="mt-8 text-center text-xs text-brand-muted">
-            🎓 Join 2,936+ successful interns who transformed their careers. All plans include certificates, placement assistance, and career support.
-          </p>
         </div>
       </section>
+
 
       {/* Related */}
       {related.length > 0 && (
