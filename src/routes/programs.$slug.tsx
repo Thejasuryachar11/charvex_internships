@@ -49,59 +49,6 @@ export const Route = createFileRoute("/programs/$slug")({
   component: ProgramDetail,
 });
 
-const PLANS = [
-  {
-    name: "BASIC",
-    duration: "2 Months Program",
-    price: "₹800",
-    highlight: false,
-    features: [
-      "6 – 8 Real Time Projects with industry partners",
-      "Offer Letter with verified sign, stamp & company seal",
-      "Internship Certificate with verified sign & stamp",
-      "4 Step Framework Bootcamp",
-      "Mon–Fri daily 1 Hr Live Project Doubt Session",
-      "College and background verification",
-      "LMS Access",
-    ],
-  },
-  {
-    name: "STANDARD",
-    duration: "3 Months Program",
-    price: "₹1,800",
-    highlight: true,
-    features: [
-      "6 – 8 Real Time Projects with industry partners",
-      "1 Major Project with Voyage",
-      "Offer Letter, Certificate & seal",
-      "4 Step Framework Bootcamp",
-      "Mon–Fri daily 1 Hr Live Project Doubt Session",
-      "Self Paced learning complimentary",
-      "Placement Assistance from Day 1",
-      "Letter of Recommendation",
-      "LMS Access",
-    ],
-  },
-  {
-    name: "PREMIUM",
-    duration: "6 Months Program",
-    price: "₹2,500",
-    highlight: false,
-    features: [
-      "6 – 8 Real Time Projects + 3 Major Projects",
-      "Offer Letter, Certificate & Experience Certificate",
-      "4 Step Framework Bootcamp",
-      "Daily Live Project Doubt Session",
-      "Placement Assistance from Day 1",
-      "Letter of Recommendation",
-      "Unlimited Mock Interviews",
-      "Monthly Progress Evaluation",
-      "1-on-1 Industry Expert Support",
-      "Stipend up to ₹15,000",
-      "Job Referrals & Placement Community",
-    ],
-  },
-];
 
 const STEPS = [
   { t: "Register for CAT", d: "Sign up for the Charvex Common Aptitude Test (CAT) — it's free." },
