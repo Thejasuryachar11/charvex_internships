@@ -37,11 +37,11 @@ function Home() {
               Charvex Global LLP combines a certified aptitude assessment, structured internship in your domain, weekly 1-on-1 mentorship, and automated career documentation — built for high performers.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Link to="/quiz" className="rounded-lg bg-brand-accent px-8 py-4 font-bold text-white shadow-xl shadow-sky-200 hover:bg-sky-700 transition-all">
-                Start Aptitude Test
+              <Link to="/programs" className="rounded-lg bg-brand-accent px-8 py-4 font-bold text-white shadow-xl shadow-sky-200 hover:bg-sky-700 transition-all">
+                Explore Programs
               </Link>
-              <Link to="/enroll" className="rounded-lg border border-slate-200 px-8 py-4 font-bold text-obsidian hover:bg-slate-50 transition-all">
-                View Domains
+              <Link to="/contact" className="rounded-lg border border-slate-200 px-8 py-4 font-bold text-obsidian hover:bg-slate-50 transition-all">
+                Talk to a Counsellor
               </Link>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-brand-muted">
