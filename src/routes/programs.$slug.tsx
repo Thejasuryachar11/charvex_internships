@@ -251,20 +251,33 @@ function ProgramDetail() {
       {/* Highlights */}
       <section className="py-24 bg-white">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">{program.title} Internship Highlights</span>
-            <h2 className="mt-2 font-display text-3xl font-bold">What you'll get hands-on with</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {HIGHLIGHTS_GENERIC.map((h) => (
-              <div key={h.t} className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-                <h3 className="font-display font-bold text-lg">{h.t}</h3>
-                <p className="mt-2 text-sm text-brand-muted leading-relaxed">{h.d}</p>
+          <div className="grid lg:grid-cols-[1fr_1.2fr] gap-12 items-start">
+            <div className="lg:sticky lg:top-24">
+              <img
+                src={projectsImg}
+                alt="Interns collaborating on real projects"
+                width={1280}
+                height={800}
+                loading="lazy"
+                className="w-full aspect-[5/4] object-cover rounded-2xl shadow-xl shadow-slate-200"
+              />
+            </div>
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">{program.title} Internship Highlights</span>
+              <h2 className="mt-2 font-display text-3xl font-bold">What you'll get hands-on with</h2>
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {HIGHLIGHTS_GENERIC.map((h) => (
+                  <div key={h.t} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                    <h3 className="font-display font-bold text-lg">{h.t}</h3>
+                    <p className="mt-2 text-sm text-brand-muted leading-relaxed">{h.d}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
+
 
       {/* Certificates */}
       <section className="py-24 bg-slate-50 border-y border-slate-200">
