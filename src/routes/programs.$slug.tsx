@@ -293,12 +293,22 @@ function ProgramDetail() {
       {/* Certificates */}
       <section className="py-24 bg-slate-50 border-y border-slate-200">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Program Certificates</span>
-            <h2 className="mt-2 font-display text-3xl font-bold">Earn industry-recognized credentials</h2>
-            <p className="mt-2 text-brand-muted max-w-2xl">
-              Upon successful completion, you'll receive official certificates that validate your expertise and make your resume and LinkedIn profile stand out.
-            </p>
+          <div className="mb-12 grid lg:grid-cols-[1fr_1fr] gap-10 items-end">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Program Certificates</span>
+              <h2 className="mt-2 font-display text-3xl font-bold">Earn industry-recognized credentials</h2>
+              <p className="mt-3 text-brand-muted max-w-xl">
+                Upon successful completion, you'll receive official certificates that validate your expertise and make your resume and LinkedIn profile stand out.
+              </p>
+            </div>
+            <img
+              src={certificateImg}
+              alt="Internship certificate with seal"
+              width={1280}
+              height={800}
+              loading="lazy"
+              className="w-full aspect-[16/10] object-cover rounded-2xl shadow-xl shadow-slate-200"
+            />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {CERTS.map((c) => (
