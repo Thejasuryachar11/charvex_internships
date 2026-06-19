@@ -32,7 +32,7 @@ function ContactPage() {
 
     setSubmitting(true);
     const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${encodeURIComponent(message)}`;
-    window.location.href = `mailto:support@charvexglobal.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    window.location.href = `mailto:hr@charvexglobal.com?subject=${encodeURIComponent(subject)}&body=${body}`;
     toast.success("Opening your email client…");
     setTimeout(() => setSubmitting(false), 1500);
   }
@@ -98,7 +98,7 @@ function ContactPage() {
               {submitting ? "Sending…" : "Send Message"}
             </Button>
             <p className="text-xs text-brand-muted">
-              By submitting this form you agree to our <a href="/terms" className="underline">Terms</a> and <a href="/privacy" className="underline">Privacy Policy</a>. Your message will be sent to support@charvexglobal.com.
+              By submitting this form you agree to our <a href="/terms" className="underline">Terms</a> and <a href="/privacy" className="underline">Privacy Policy</a>. Your message will be sent to hr@charvexglobal.com.
             </p>
           </form>
         </div>
