@@ -32,7 +32,7 @@ function ContactPage() {
 
     setSubmitting(true);
     const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${encodeURIComponent(message)}`;
-    window.location.href = `mailto:support@charvexglobal.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    window.location.href = `mailto:hr@charvexglobal.com?subject=${encodeURIComponent(subject)}&body=${body}`;
     toast.success("Opening your email client…");
     setTimeout(() => setSubmitting(false), 1500);
   }
