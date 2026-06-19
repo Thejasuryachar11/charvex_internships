@@ -94,9 +94,182 @@ function Home() {
         </div>
       </section>
 
-      {/* Fees */}
+      {/* Stats banner */}
+      <section className="bg-obsidian py-16 text-white">
+        <div className="mx-auto max-w-7xl px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div>
+            <div className="font-display text-4xl font-extrabold text-brand-accent">2,936+</div>
+            <div className="mt-2 text-xs uppercase tracking-widest text-slate-300">Interns Trained</div>
+          </div>
+          <div>
+            <div className="font-display text-4xl font-extrabold text-brand-accent">750+</div>
+            <div className="mt-2 text-xs uppercase tracking-widest text-slate-300">Hiring Partners</div>
+          </div>
+          <div>
+            <div className="font-display text-4xl font-extrabold text-brand-accent">19</div>
+            <div className="mt-2 text-xs uppercase tracking-widest text-slate-300">Domains Offered</div>
+          </div>
+          <div>
+            <div className="font-display text-4xl font-extrabold text-brand-accent">4.8/5</div>
+            <div className="mt-2 text-xs uppercase tracking-widest text-slate-300">Average Rating</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Charvex */}
+      <section className="py-24 bg-white">
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <img
+            src={mentorshipImg}
+            alt="Mentor guiding intern at laptop"
+            width={1280}
+            height={800}
+            loading="lazy"
+            className="w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+          />
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Why Charvex Global</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">Mentorship that turns learners into hires</h2>
+            <p className="mt-4 text-brand-muted leading-relaxed">
+              We don't sell recorded videos. Every Charvex intern is paired with a working professional, given live industry projects, and coached week after week until they're interview-ready.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm">
+              {[
+                "1-on-1 weekly mentorship from industry practitioners",
+                "Real client briefs — not toy tutorials",
+                "Resume, LinkedIn, and mock-interview coaching",
+                "Direct introductions to our 750+ hiring partner network",
+              ].map((b) => (
+                <li key={b} className="flex items-start gap-3">
+                  <svg className="size-5 text-brand-accent shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 11.6l6.3-6.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Programs */}
       <InternshipsSection />
 
+      {/* Real projects */}
+      <section className="py-24 bg-slate-50 border-y border-slate-200">
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <div className="order-2 lg:order-1">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Learn By Building</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">6–8 real projects per program</h2>
+            <p className="mt-4 text-brand-muted leading-relaxed">
+              Every Charvex intern ships portfolio-grade work — production codebases, design systems, dashboards, marketing campaigns or research reports — reviewed by mentors and shipped under your name.
+            </p>
+            <div className="mt-6 grid grid-cols-2 gap-4 text-sm">
+              {[
+                { t: "Industry Briefs", d: "Real problem statements from partner companies." },
+                { t: "Code Reviews", d: "Weekly feedback from senior engineers." },
+                { t: "Capstone Project", d: "A flagship project to anchor your portfolio." },
+                { t: "Demo Day", d: "Present to recruiters from hiring partners." },
+              ].map((c) => (
+                <div key={c.t} className="rounded-xl border border-slate-200 bg-white p-4">
+                  <div className="font-display font-bold">{c.t}</div>
+                  <div className="mt-1 text-xs text-brand-muted leading-relaxed">{c.d}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <img
+            src={projectsImg}
+            alt="Interns collaborating on real projects at a whiteboard"
+            width={1280}
+            height={800}
+            loading="lazy"
+            className="order-1 lg:order-2 w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+          />
+        </div>
+      </section>
+
+      {/* Certificates strip */}
+      <section className="py-24 bg-white">
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
+          <img
+            src={certificateImg}
+            alt="Internship certificate with seal"
+            width={1280}
+            height={800}
+            loading="lazy"
+            className="w-full aspect-[16/10] object-cover rounded-2xl shadow-xl shadow-slate-200"
+          />
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Verified Credentials</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">Documents that recruiters actually trust</h2>
+            <p className="mt-4 text-brand-muted leading-relaxed">
+              Finish strong with an official Offer Letter, a verified Internship Certificate, an Experience Certificate, and a personalised Letter of Recommendation — every document carries Charvex's verified sign, stamp, and seal.
+            </p>
+            <div className="mt-6 grid grid-cols-2 gap-3 text-sm">
+              {["Offer Letter", "Internship Certificate", "Experience Certificate", "Letter of Recommendation"].map((c) => (
+                <div key={c} className="flex items-center gap-2 rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs font-semibold">
+                  <svg className="size-4 text-brand-accent" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.3L18 7l-4 3.9.9 5.5L10 13.8 5.1 16.4 6 10.9 2 7l5.4-.7L10 1z"/></svg>
+                  {c}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-24 bg-slate-50 border-y border-slate-200">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-12 text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Intern Stories</span>
+            <h2 className="mt-2 font-display text-3xl font-bold">From classroom to first paycheck</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { n: "Ananya R.", r: "Data Science Intern", q: "Charvex's mentor gave me feedback on every project. I walked into my first interview with three deployable case studies." },
+              { n: "Karthik V.", r: "Full Stack Intern", q: "The 4-step framework is real. I went from zero offers to two within eight weeks of finishing." },
+              { n: "Priya S.", r: "UI/UX Intern", q: "My mentor reviewed my portfolio every Friday. The placement team forwarded it directly to two design studios." },
+            ].map((t) => (
+              <figure key={t.n} className="rounded-2xl border border-slate-200 bg-white p-6">
+                <div className="text-brand-accent text-3xl leading-none">"</div>
+                <blockquote className="mt-2 text-sm text-obsidian leading-relaxed">{t.q}</blockquote>
+                <figcaption className="mt-5 pt-4 border-t border-slate-100">
+                  <div className="font-display font-bold text-sm">{t.n}</div>
+                  <div className="text-xs text-brand-muted">{t.r}</div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-24 bg-white">
+        <div className="mx-auto max-w-6xl px-6 grid lg:grid-cols-2 gap-12 items-center rounded-3xl bg-obsidian text-white p-10 lg:p-14">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Ready when you are</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">Your industry-ready career starts this week</h2>
+            <p className="mt-4 text-slate-300 leading-relaxed">
+              Take the free Charvex Aptitude Test, pick a domain, and start your structured internship with weekly mentorship and placement support.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link to="/quiz" className="rounded-lg bg-brand-accent px-7 py-3.5 font-bold text-white shadow-xl shadow-sky-900 hover:bg-sky-700 transition-all">
+                Take the Aptitude Test
+              </Link>
+              <Link to="/programs" className="rounded-lg border border-white/20 px-7 py-3.5 font-bold text-white hover:bg-white/10 transition-all">
+                Browse Programs
+              </Link>
+            </div>
+          </div>
+          <img
+            src={successImg}
+            alt="Successful Charvex intern with laptop"
+            width={1280}
+            height={800}
+            loading="lazy"
+            className="w-full aspect-[4/3] object-cover rounded-2xl"
+          />
+        </div>
+      </section>
 
       <SiteFooter />
     </div>
