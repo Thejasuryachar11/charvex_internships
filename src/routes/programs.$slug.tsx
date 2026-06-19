@@ -2,6 +2,10 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getInternship, INTERNSHIPS } from "@/lib/internships";
+import mentorshipImg from "@/assets/program-mentorship.jpg";
+import projectsImg from "@/assets/program-projects.jpg";
+import certificateImg from "@/assets/program-certificate.jpg";
+import successImg from "@/assets/program-success.jpg";
 
 export const Route = createFileRoute("/programs/$slug")({
   head: ({ params }) => {
