@@ -98,7 +98,7 @@ function ContactPage() {
               {submitting ? "Sending…" : "Send Message"}
             </Button>
             <p className="text-xs text-brand-muted">
-              By submitting this form you agree to our <a href="/terms" className="underline">Terms</a> and <a href="/privacy" className="underline">Privacy Policy</a>. Your message will be sent to support@charvexglobal.com.
+              By submitting this form you agree to our <a href="/terms" className="underline">Terms</a> and <a href="/privacy" className="underline">Privacy Policy</a>. Your message will be sent to hr@charvexglobal.com.
             </p>
           </form>
         </div>
