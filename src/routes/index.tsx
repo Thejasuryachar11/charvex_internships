@@ -4,6 +4,10 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 
 import heroImg from "@/assets/hero.jpg";
+import mentorshipImg from "@/assets/program-mentorship.jpg";
+import projectsImg from "@/assets/program-projects.jpg";
+import successImg from "@/assets/program-success.jpg";
+import certificateImg from "@/assets/program-certificate.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
