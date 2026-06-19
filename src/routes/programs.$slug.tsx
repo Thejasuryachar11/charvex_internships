@@ -157,18 +157,31 @@ function ProgramDetail() {
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-100">
                 <div className="text-xs font-bold uppercase tracking-widest text-brand-accent">Talk to a Counsellor</div>
                 <h3 className="mt-2 font-display text-xl font-bold">Get a free career consultation</h3>
-                <form className="mt-5 space-y-3" onSubmit={(e) => e.preventDefault()}>
-                  <input className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm focus:outline-none focus:border-brand-accent" placeholder="Full name" />
-                  <input type="email" className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm focus:outline-none focus:border-brand-accent" placeholder="Email address" />
+                <form
+                  className="mt-5 space-y-3"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const f = e.currentTarget;
+                    const name = (f.elements.namedItem("name") as HTMLInputElement)?.value || "";
+                    const email = (f.elements.namedItem("email") as HTMLInputElement)?.value || "";
+                    const phone = (f.elements.namedItem("phone") as HTMLInputElement)?.value || "";
+                    const subject = `Counsellor request — ${program.title}`;
+                    const body =
+                      `Name: ${name}%0D%0AEmail: ${email}%0D%0APhone: +91 ${phone}%0D%0AProgram: ${program.title}%0D%0A%0D%0APlease contact me for a free career consultation.`;
+                    window.location.href = `mailto:hr@charvexglobal.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+                  }}
+                >
+                  <input name="name" required className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm focus:outline-none focus:border-brand-accent" placeholder="Full name" />
+                  <input name="email" type="email" required className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm focus:outline-none focus:border-brand-accent" placeholder="Email address" />
                   <div className="flex gap-2">
                     <span className="rounded-lg border border-slate-200 px-3 py-2.5 text-sm bg-slate-50">+91</span>
-                    <input className="flex-1 rounded-lg border border-slate-200 px-3 py-2.5 text-sm focus:outline-none focus:border-brand-accent" placeholder="Phone number" />
+                    <input name="phone" required className="flex-1 rounded-lg border border-slate-200 px-3 py-2.5 text-sm focus:outline-none focus:border-brand-accent" placeholder="Phone number" />
                   </div>
                   <label className="flex items-start gap-2 text-xs text-brand-muted">
-                    <input type="checkbox" className="mt-0.5" defaultChecked />
+                    <input type="checkbox" className="mt-0.5" defaultChecked required />
                     I agree with the terms and conditions
                   </label>
-                  <button className="w-full rounded-lg bg-obsidian text-white font-bold py-3 text-sm hover:bg-slate-800 transition-colors">
+                  <button type="submit" className="w-full rounded-lg bg-obsidian text-white font-bold py-3 text-sm hover:bg-slate-800 transition-colors">
                     TALK TO COUNSELLOR
                   </button>
                 </form>
