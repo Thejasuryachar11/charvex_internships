@@ -231,22 +231,33 @@ function ProgramDetail() {
       {/* Learn By Doing — skills */}
       <section className="py-24 bg-slate-50 border-y border-slate-200">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Learn By Doing</span>
-            <h2 className="mt-2 font-display text-3xl font-bold">Skills you'll master</h2>
-            <p className="mt-2 text-brand-muted max-w-2xl">
-              Transform your learning into real-world impact. Gain hands-on experience by working on practical projects and master the essential skills of {program.title}.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            {program.skills.map((s: string) => (
-              <span key={s} className="px-4 py-2 rounded-lg bg-white border border-slate-200 text-sm font-semibold text-obsidian">
-                {s}
-              </span>
-            ))}
+          <div className="grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Learn By Doing</span>
+              <h2 className="mt-2 font-display text-3xl font-bold">Skills you'll master</h2>
+              <p className="mt-3 text-brand-muted max-w-2xl">
+                Transform your learning into real-world impact. Gain hands-on experience by working on practical projects and master the essential skills of {program.title}.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {program.skills.map((s: string) => (
+                  <span key={s} className="px-4 py-2 rounded-lg bg-white border border-slate-200 text-sm font-semibold text-obsidian">
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <img
+              src={mentorshipImg}
+              alt="Mentor guiding intern at laptop"
+              width={1280}
+              height={800}
+              loading="lazy"
+              className="w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+            />
           </div>
         </div>
       </section>
+
 
       {/* Highlights */}
       <section className="py-24 bg-white">
