@@ -155,6 +155,40 @@ function Home() {
         </div>
       </section>
 
+      {/* Learning Ecosystem */}
+      <section className="py-24 bg-slate-50 border-y border-slate-200">
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <img
+            src={learningImg}
+            alt="Students learning in modern collaborative workspace"
+            width={1280}
+            height={960}
+            loading="lazy"
+            className="w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+          />
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Modern Learning</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">A complete learning ecosystem</h2>
+            <p className="mt-4 text-brand-muted leading-relaxed">
+              From live doubt sessions to a full-featured LMS, Charvex provides every tool you need to learn effectively. Study at your own pace, revisit recorded sessions, and track your progress through our intuitive dashboard.
+            </p>
+            <div className="mt-6 grid grid-cols-2 gap-4 text-sm">
+              {[
+                { t: "Live LMS Access", d: "Course materials, recordings, and resources 24/7." },
+                { t: "Daily Doubt Sessions", d: "Mon–Fri live 1-hour project doubt clearing." },
+                { t: "Progress Tracking", d: "Weekly evaluations and milestone checks." },
+                { t: "Resource Library", d: "Templates, guides, and interview prep kits." },
+              ].map((c) => (
+                <div key={c.t} className="rounded-xl border border-slate-200 bg-white p-4">
+                  <div className="font-display font-bold">{c.t}</div>
+                  <div className="mt-1 text-xs text-brand-muted leading-relaxed">{c.d}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Programs */}
       <InternshipsSection />
 
