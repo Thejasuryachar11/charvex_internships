@@ -121,6 +121,40 @@ function Home() {
         </div>
       </section>
 
+      {/* Partners & Hiring Network */}
+      <section className="py-24 bg-white">
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Trusted Network</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">Connected to 750+ hiring partners</h2>
+            <p className="mt-4 text-brand-muted leading-relaxed">
+              Charvex Global LLP has built a vast network of startups, MNCs, and mid-size companies actively looking for fresh talent. Our partners trust our internship pipeline because every candidate is pre-trained, mentored, and job-ready.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm">
+              {[
+                "Direct referrals to product companies and tech startups",
+                "Campus-to-corporate bridge programs with partner firms",
+                "Exclusive hiring drives for Charvex-certified interns",
+                "Alumni network access for lifelong career connections",
+              ].map((b) => (
+                <li key={b} className="flex items-start gap-3">
+                  <svg className="size-5 text-brand-accent shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 11.6l6.3-6.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <img
+            src={partnersImg}
+            alt="Business professionals building partnerships"
+            width={1280}
+            height={960}
+            loading="lazy"
+            className="w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+          />
+        </div>
+      </section>
+
       {/* Why Charvex */}
       <section className="py-24 bg-white">
         <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center">
