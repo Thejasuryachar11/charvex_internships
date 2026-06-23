@@ -247,6 +247,45 @@ function Home() {
         </div>
       </section>
 
+      {/* Career Growth Path */}
+      <section className="py-24 bg-slate-50 border-y border-slate-200">
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Long Term Vision</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">Your career is a marathon, not a sprint</h2>
+            <p className="mt-4 text-brand-muted leading-relaxed">
+              Charvex doesn't just get you your first job — we equip you with skills, networks, and credentials that compound over time. Our alumni continue to access mentorship, job referrals, and upskilling resources long after graduation.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm">
+              {[
+                "Lifetime access to Charvex alumni job referral network",
+                "Free advanced workshops for all Charvex graduates",
+                "Priority access to new domain programs and bootcamps",
+                "Annual career review sessions with industry mentors",
+              ].map((b) => (
+                <li key={b} className="flex items-start gap-3">
+                  <svg className="size-5 text-brand-accent shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 11.6l6.3-6.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <Link to="/programs" className="rounded-lg bg-brand-accent px-7 py-3.5 font-bold text-white shadow-xl shadow-sky-200 hover:bg-sky-700 transition-all">
+                Start Your Journey →
+              </Link>
+            </div>
+          </div>
+          <img
+            src={careerImg}
+            alt="Professional climbing career growth staircase"
+            width={1280}
+            height={960}
+            loading="lazy"
+            className="w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+          />
+        </div>
+      </section>
+
       {/* Final CTA */}
       <section className="py-24 bg-white">
         <div className="mx-auto max-w-6xl px-6 grid lg:grid-cols-2 gap-12 items-center rounded-3xl bg-obsidian text-white p-10 lg:p-14">
