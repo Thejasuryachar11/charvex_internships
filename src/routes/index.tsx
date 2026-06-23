@@ -192,6 +192,40 @@ function Home() {
         </div>
       </section>
 
+      {/* Placement Success */}
+      <section className="py-24 bg-white">
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
+          <img
+            src={placementImg}
+            alt="Intern celebrating job offer success"
+            width={1280}
+            height={960}
+            loading="lazy"
+            className="w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+          />
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Proven Results</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">From intern to employed</h2>
+            <p className="mt-4 text-brand-muted leading-relaxed">
+              Our placement-first approach ensures that every intern is not just skilled, but also interview-ready. With unlimited mock interviews, resume coaching, and direct recruiter introductions, our success rate speaks for itself.
+            </p>
+            <div className="mt-6 grid grid-cols-2 gap-3 text-sm">
+              {[
+                { n: "89%", l: "Interview Clearance Rate" },
+                { n: "72%", l: "Placed Within 60 Days" },
+                { n: "₹4.2L", l: "Average Starting Package" },
+                { n: "150+", l: "Monthly Job Openings Shared" },
+              ].map((s) => (
+                <div key={s.l} className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
+                  <div className="font-display text-2xl font-extrabold text-brand-accent">{s.n}</div>
+                  <div className="mt-1 text-[11px] font-semibold text-brand-muted uppercase tracking-wider">{s.l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Certificates strip */}
       <section className="py-24 bg-white">
         <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
