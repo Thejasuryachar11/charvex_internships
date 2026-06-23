@@ -8,6 +8,11 @@ import mentorshipImg from "@/assets/program-mentorship.jpg";
 import projectsImg from "@/assets/program-projects.jpg";
 import successImg from "@/assets/program-success.jpg";
 import certificateImg from "@/assets/program-certificate.jpg";
+import partnersImg from "@/assets/home-partners.jpg";
+import placementImg from "@/assets/home-placement.jpg";
+import learningImg from "@/assets/home-learning.jpg";
+import communityImg from "@/assets/home-community.jpg";
+import careerImg from "@/assets/home-career.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
