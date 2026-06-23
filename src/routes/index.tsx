@@ -158,6 +158,40 @@ function Home() {
       {/* Programs */}
       <InternshipsSection />
 
+      {/* Community & Collaboration */}
+      <section className="py-24 bg-white">
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <div className="order-2 lg:order-1">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Peer Network</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">Learn together, grow together</h2>
+            <p className="mt-4 text-brand-muted leading-relaxed">
+              Join a vibrant community of 2,900+ learners across 19 domains. Collaborate on group projects, share resources, participate in hackathons, and build friendships that last beyond the internship.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm">
+              {[
+                "Domain-specific WhatsApp and Discord communities",
+                "Weekly peer review sessions and knowledge sharing",
+                "Group project collaborations with cross-functional teams",
+                "Alumni mentorship circles for ongoing guidance",
+              ].map((b) => (
+                <li key={b} className="flex items-start gap-3">
+                  <svg className="size-5 text-brand-accent shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 11.6l6.3-6.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <img
+            src={communityImg}
+            alt="Interns collaborating on projects in a team setting"
+            width={1280}
+            height={960}
+            loading="lazy"
+            className="order-1 lg:order-2 w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+          />
+        </div>
+      </section>
+
       {/* Real projects */}
       <section className="py-24 bg-slate-50 border-y border-slate-200">
         <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center">
