@@ -8,6 +8,11 @@ import mentorshipImg from "@/assets/program-mentorship.jpg";
 import projectsImg from "@/assets/program-projects.jpg";
 import successImg from "@/assets/program-success.jpg";
 import certificateImg from "@/assets/program-certificate.jpg";
+import partnersImg from "@/assets/home-partners.jpg";
+import placementImg from "@/assets/home-placement.jpg";
+import learningImg from "@/assets/home-learning.jpg";
+import communityImg from "@/assets/home-community.jpg";
+import careerImg from "@/assets/home-career.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -116,6 +121,40 @@ function Home() {
         </div>
       </section>
 
+      {/* Partners & Hiring Network */}
+      <section className="py-24 bg-white">
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Trusted Network</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">Connected to 750+ hiring partners</h2>
+            <p className="mt-4 text-brand-muted leading-relaxed">
+              Charvex Global LLP has built a vast network of startups, MNCs, and mid-size companies actively looking for fresh talent. Our partners trust our internship pipeline because every candidate is pre-trained, mentored, and job-ready.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm">
+              {[
+                "Direct referrals to product companies and tech startups",
+                "Campus-to-corporate bridge programs with partner firms",
+                "Exclusive hiring drives for Charvex-certified interns",
+                "Alumni network access for lifelong career connections",
+              ].map((b) => (
+                <li key={b} className="flex items-start gap-3">
+                  <svg className="size-5 text-brand-accent shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 11.6l6.3-6.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <img
+            src={partnersImg}
+            alt="Business professionals building partnerships"
+            width={1280}
+            height={960}
+            loading="lazy"
+            className="w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+          />
+        </div>
+      </section>
+
       {/* Why Charvex */}
       <section className="py-24 bg-white">
         <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center">
@@ -150,8 +189,76 @@ function Home() {
         </div>
       </section>
 
+      {/* Learning Ecosystem */}
+      <section className="py-24 bg-slate-50 border-y border-slate-200">
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <img
+            src={learningImg}
+            alt="Students learning in modern collaborative workspace"
+            width={1280}
+            height={960}
+            loading="lazy"
+            className="w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+          />
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Modern Learning</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">A complete learning ecosystem</h2>
+            <p className="mt-4 text-brand-muted leading-relaxed">
+              From live doubt sessions to a full-featured LMS, Charvex provides every tool you need to learn effectively. Study at your own pace, revisit recorded sessions, and track your progress through our intuitive dashboard.
+            </p>
+            <div className="mt-6 grid grid-cols-2 gap-4 text-sm">
+              {[
+                { t: "Live LMS Access", d: "Course materials, recordings, and resources 24/7." },
+                { t: "Daily Doubt Sessions", d: "Mon–Fri live 1-hour project doubt clearing." },
+                { t: "Progress Tracking", d: "Weekly evaluations and milestone checks." },
+                { t: "Resource Library", d: "Templates, guides, and interview prep kits." },
+              ].map((c) => (
+                <div key={c.t} className="rounded-xl border border-slate-200 bg-white p-4">
+                  <div className="font-display font-bold">{c.t}</div>
+                  <div className="mt-1 text-xs text-brand-muted leading-relaxed">{c.d}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Programs */}
       <InternshipsSection />
+
+      {/* Community & Collaboration */}
+      <section className="py-24 bg-white">
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <div className="order-2 lg:order-1">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Peer Network</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">Learn together, grow together</h2>
+            <p className="mt-4 text-brand-muted leading-relaxed">
+              Join a vibrant community of 2,900+ learners across 19 domains. Collaborate on group projects, share resources, participate in hackathons, and build friendships that last beyond the internship.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm">
+              {[
+                "Domain-specific WhatsApp and Discord communities",
+                "Weekly peer review sessions and knowledge sharing",
+                "Group project collaborations with cross-functional teams",
+                "Alumni mentorship circles for ongoing guidance",
+              ].map((b) => (
+                <li key={b} className="flex items-start gap-3">
+                  <svg className="size-5 text-brand-accent shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 11.6l6.3-6.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <img
+            src={communityImg}
+            alt="Interns collaborating on projects in a team setting"
+            width={1280}
+            height={960}
+            loading="lazy"
+            className="order-1 lg:order-2 w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+          />
+        </div>
+      </section>
 
       {/* Real projects */}
       <section className="py-24 bg-slate-50 border-y border-slate-200">
@@ -184,6 +291,40 @@ function Home() {
             loading="lazy"
             className="order-1 lg:order-2 w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
           />
+        </div>
+      </section>
+
+      {/* Placement Success */}
+      <section className="py-24 bg-white">
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
+          <img
+            src={placementImg}
+            alt="Intern celebrating job offer success"
+            width={1280}
+            height={960}
+            loading="lazy"
+            className="w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+          />
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Proven Results</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">From intern to employed</h2>
+            <p className="mt-4 text-brand-muted leading-relaxed">
+              Our placement-first approach ensures that every intern is not just skilled, but also interview-ready. With unlimited mock interviews, resume coaching, and direct recruiter introductions, our success rate speaks for itself.
+            </p>
+            <div className="mt-6 grid grid-cols-2 gap-3 text-sm">
+              {[
+                { n: "89%", l: "Interview Clearance Rate" },
+                { n: "72%", l: "Placed Within 60 Days" },
+                { n: "₹4.2L", l: "Average Starting Package" },
+                { n: "150+", l: "Monthly Job Openings Shared" },
+              ].map((s) => (
+                <div key={s.l} className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
+                  <div className="font-display text-2xl font-extrabold text-brand-accent">{s.n}</div>
+                  <div className="mt-1 text-[11px] font-semibold text-brand-muted uppercase tracking-wider">{s.l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -239,6 +380,45 @@ function Home() {
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Career Growth Path */}
+      <section className="py-24 bg-slate-50 border-y border-slate-200">
+        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Long Term Vision</span>
+            <h2 className="mt-2 font-display text-3xl lg:text-4xl font-bold">Your career is a marathon, not a sprint</h2>
+            <p className="mt-4 text-brand-muted leading-relaxed">
+              Charvex doesn't just get you your first job — we equip you with skills, networks, and credentials that compound over time. Our alumni continue to access mentorship, job referrals, and upskilling resources long after graduation.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm">
+              {[
+                "Lifetime access to Charvex alumni job referral network",
+                "Free advanced workshops for all Charvex graduates",
+                "Priority access to new domain programs and bootcamps",
+                "Annual career review sessions with industry mentors",
+              ].map((b) => (
+                <li key={b} className="flex items-start gap-3">
+                  <svg className="size-5 text-brand-accent shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 11.6l6.3-6.3a1 1 0 011.4 0z" clipRule="evenodd"/></svg>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <Link to="/programs" className="rounded-lg bg-brand-accent px-7 py-3.5 font-bold text-white shadow-xl shadow-sky-200 hover:bg-sky-700 transition-all">
+                Start Your Journey →
+              </Link>
+            </div>
+          </div>
+          <img
+            src={careerImg}
+            alt="Professional climbing career growth staircase"
+            width={1280}
+            height={960}
+            loading="lazy"
+            className="w-full aspect-[4/3] object-cover rounded-2xl shadow-xl shadow-slate-200"
+          />
         </div>
       </section>
 
