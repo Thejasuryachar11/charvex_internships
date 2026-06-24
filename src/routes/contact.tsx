@@ -88,6 +88,10 @@ function ContactPage() {
               </div>
             </div>
             <div>
+              <label className="text-[10px] font-bold uppercase tracking-widest text-obsidian mb-2 block">Phone Number</label>
+              <Input name="phone" type="tel" placeholder="+91 98765 43210" />
+            </div>
+            <div>
               <label className="text-[10px] font-bold uppercase tracking-widest text-obsidian mb-2 block">Subject</label>
               <Input name="subject" required placeholder="How can we help?" />
             </div>
