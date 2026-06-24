@@ -27,11 +27,12 @@ function ContactPage() {
     const data = new FormData(form);
     const name = String(data.get("name") || "");
     const email = String(data.get("email") || "");
+    const phone = String(data.get("phone") || "");
     const subject = String(data.get("subject") || "Website enquiry");
     const message = String(data.get("message") || "");
 
     setSubmitting(true);
-    const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${encodeURIComponent(message)}`;
+    const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0APhone: ${phone}%0D%0A%0D%0A${encodeURIComponent(message)}`;
     window.location.href = `mailto:hr@charvexglobal.com?subject=${encodeURIComponent(subject)}&body=${body}`;
     toast.success("Opening your email client…");
     setTimeout(() => setSubmitting(false), 1500);
@@ -85,6 +86,10 @@ function ContactPage() {
                 <label className="text-[10px] font-bold uppercase tracking-widest text-obsidian mb-2 block">Email</label>
                 <Input name="email" type="email" required placeholder="you@example.com" />
               </div>
+            </div>
+            <div>
+              <label className="text-[10px] font-bold uppercase tracking-widest text-obsidian mb-2 block">Phone Number</label>
+              <Input name="phone" type="tel" placeholder="+91 98765 43210" />
             </div>
             <div>
               <label className="text-[10px] font-bold uppercase tracking-widest text-obsidian mb-2 block">Subject</label>
