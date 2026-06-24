@@ -193,10 +193,18 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
     <div className="min-h-screen bg-slate-50">
       <SiteNav />
       <div className="mx-auto max-w-7xl px-6 py-12">
-        <header className="mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Internal</span>
-          <h1 className="mt-2 font-display text-4xl font-bold">Admin Panel</h1>
-          <p className="text-brand-muted text-sm mt-1">Manage students, enrollments, and program dates.</p>
+        <header className="mb-12 flex items-start justify-between gap-4">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Internal</span>
+            <h1 className="mt-2 font-display text-4xl font-bold">Admin Panel</h1>
+            <p className="text-brand-muted text-sm mt-1">Manage students, enrollments, and program dates.</p>
+          </div>
+          <button
+            onClick={onLogout}
+            className="shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-100"
+          >
+            Sign out
+          </button>
         </header>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
