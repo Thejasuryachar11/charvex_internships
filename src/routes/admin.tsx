@@ -167,7 +167,7 @@ function AdminLogin({ onSuccess }: { onSuccess: () => void }) {
   );
 }
 
-function AdminPanel() {
+function AdminPanel({ onLogout }: { onLogout: () => void }) {
   const [users, setUsers] = useState<User[]>([]);
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
 
