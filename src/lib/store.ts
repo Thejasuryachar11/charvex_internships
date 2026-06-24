@@ -25,6 +25,35 @@ function write<T>(key: string, value: T) {
   window.dispatchEvent(new CustomEvent("charvex:change", { detail: key }));
 }
 
+// --- Password hashing (SHA-256 + per-user salt via Web Crypto) ---
+// Passwords are NEVER stored in plaintext. We persist `<saltHex>:<hashHex>`.
+// This is a minimum bar for a localStorage prototype — for production-grade
+// credential storage, migrate auth to a real backend (Lovable Cloud / Supabase Auth).
+function toHex(buf: ArrayBuffer): string {
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function hashPassword(password: string, saltHex: string): Promise<string> {
+  const enc = new TextEncoder().encode(`${saltHex}:${password}`);
+  const digest = await crypto.subtle.digest("SHA-256", enc);
+  return toHex(digest);
+}
+async function makePasswordRecord(password: string): Promise<string> {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const saltHex = toHex(salt.buffer);
+  const hash = await hashPassword(password, saltHex);
+  return `${saltHex}:${hash}`;
+}
+async function verifyPassword(password: string, record: string): Promise<boolean> {
+  const [saltHex, expected] = record.split(":");
+  if (!saltHex || !expected) return false;
+  const actual = await hashPassword(password, saltHex);
+  // length-equal compare; not a high-value timing target for a local prototype
+  if (actual.length !== expected.length) return false;
+  let diff = 0;
+  for (let i = 0; i < actual.length; i++) diff |= actual.charCodeAt(i) ^ expected.charCodeAt(i);
+  return diff === 0;
+}
+
 export const store = {
   // Users + session
   getUsers: () => read<User[]>(K.users, []),
@@ -33,19 +62,27 @@ export const store = {
     const id = read<string | null>(K.session, null);
     return id ? store.getUser(id) : null;
   },
-  register: (data: Omit<User, "id" | "createdAt">): User => {
+  register: async (data: Omit<User, "id" | "createdAt">): Promise<User> => {
     const users = store.getUsers();
     if (users.some((u) => u.email.toLowerCase() === data.email.toLowerCase())) {
       throw new Error("Email already registered. Please login instead.");
     }
-    const user: User = { ...data, id: crypto.randomUUID(), createdAt: new Date().toISOString() };
+    const passwordRecord = await makePasswordRecord(data.password);
+    const user: User = {
+      ...data,
+      password: passwordRecord, // store hash, never plaintext
+      id: crypto.randomUUID(),
+      createdAt: new Date().toISOString(),
+    };
     write(K.users, [...users, user]);
     write(K.session, user.id);
     return user;
   },
-  login: (email: string, password: string): User => {
-    const u = store.getUsers().find((x) => x.email.toLowerCase() === email.toLowerCase() && x.password === password);
-    if (!u) throw new Error("Invalid email or password.");
+  login: async (email: string, password: string): Promise<User> => {
+    const u = store.getUsers().find((x) => x.email.toLowerCase() === email.toLowerCase());
+    if (!u || !(await verifyPassword(password, u.password))) {
+      throw new Error("Invalid email or password.");
+    }
     write(K.session, u.id);
     return u;
   },

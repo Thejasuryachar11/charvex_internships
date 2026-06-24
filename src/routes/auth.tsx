@@ -15,7 +15,7 @@ function AuthPage() {
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     try {
@@ -24,9 +24,9 @@ function AuthPage() {
           setError("Please fill all required fields.");
           return;
         }
-        store.register(form);
+        await store.register(form);
       } else {
-        store.login(form.email, form.password);
+        await store.login(form.email, form.password);
       }
       navigate({ to: "/quiz" });
     } catch (err) {
