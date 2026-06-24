@@ -6,11 +6,168 @@ import { store } from "@/lib/store";
 import type { User, Enrollment } from "@/lib/types";
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Admin Panel — Charvex Global" }] }),
-  component: AdminPanel,
+  head: () => ({
+    meta: [
+      { title: "Restricted — Charvex Global" },
+      { name: "robots", content: "noindex,nofollow" },
+    ],
+  }),
+  component: AdminGate,
 });
 
-function AdminPanel() {
+// Admin-only credentials. Students do NOT receive these.
+// All three values are required to unlock the panel.
+const ADMIN_USERNAME = "charvex.admin";
+const ADMIN_PASSWORD = "Cx@Adm!n#2026$Secure";
+const ADMIN_MASTER_KEY = "CXG-MK-9F4Q-2026-ALPHA";
+
+const SESSION_KEY = "charvex:admin:session";
+const ATTEMPTS_KEY = "charvex:admin:attempts";
+const LOCK_KEY = "charvex:admin:lockedUntil";
+const MAX_ATTEMPTS = 5;
+const LOCK_MINUTES = 15;
+
+function AdminGate() {
+  const [authed, setAuthed] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const token = sessionStorage.getItem(SESSION_KEY);
+    if (token === "ok") setAuthed(true);
+  }, []);
+
+  if (!authed) return <AdminLogin onSuccess={() => setAuthed(true)} />;
+  return <AdminPanel onLogout={() => { sessionStorage.removeItem(SESSION_KEY); setAuthed(false); }} />;
+}
+
+function AdminLogin({ onSuccess }: { onSuccess: () => void }) {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [masterKey, setMasterKey] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [lockMsg, setLockMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    const until = Number(localStorage.getItem(LOCK_KEY) || 0);
+    if (until && Date.now() < until) {
+      const mins = Math.ceil((until - Date.now()) / 60000);
+      setLockMsg(`Too many failed attempts. Locked for ~${mins} min.`);
+    }
+  }, []);
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+
+    const until = Number(localStorage.getItem(LOCK_KEY) || 0);
+    if (until && Date.now() < until) {
+      const mins = Math.ceil((until - Date.now()) / 60000);
+      setLockMsg(`Access locked. Try again in ~${mins} min.`);
+      return;
+    }
+
+    const ok =
+      username.trim() === ADMIN_USERNAME &&
+      password === ADMIN_PASSWORD &&
+      masterKey === ADMIN_MASTER_KEY;
+
+    if (ok) {
+      localStorage.removeItem(ATTEMPTS_KEY);
+      localStorage.removeItem(LOCK_KEY);
+      sessionStorage.setItem(SESSION_KEY, "ok");
+      onSuccess();
+      return;
+    }
+
+    const attempts = Number(localStorage.getItem(ATTEMPTS_KEY) || 0) + 1;
+    localStorage.setItem(ATTEMPTS_KEY, String(attempts));
+    if (attempts >= MAX_ATTEMPTS) {
+      const lockUntil = Date.now() + LOCK_MINUTES * 60 * 1000;
+      localStorage.setItem(LOCK_KEY, String(lockUntil));
+      setLockMsg(`Too many failed attempts. Locked for ${LOCK_MINUTES} min.`);
+    } else {
+      setError(`Invalid credentials. ${MAX_ATTEMPTS - attempts} attempt(s) remaining.`);
+    }
+    setPassword("");
+    setMasterKey("");
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col">
+      <SiteNav />
+      <div className="flex-1 flex items-center justify-center px-6 py-16">
+        <form
+          onSubmit={handleSubmit}
+          className="w-full max-w-md bg-slate-800/80 backdrop-blur border border-slate-700 rounded-2xl p-8 shadow-2xl"
+        >
+          <div className="text-center mb-6">
+            <span className="text-xs font-bold uppercase tracking-widest text-amber-400">Restricted Area</span>
+            <h1 className="mt-2 font-display text-2xl font-bold">Administrator Login</h1>
+            <p className="text-xs text-slate-400 mt-2">
+              This area is reserved for Charvex Global staff. Student accounts cannot access this panel.
+            </p>
+          </div>
+
+          {lockMsg && (
+            <div className="mb-4 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+              {lockMsg}
+            </div>
+          )}
+
+          <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Username</label>
+          <input
+            type="text"
+            autoComplete="off"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="w-full mb-4 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"
+            required
+          />
+
+          <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Password</label>
+          <input
+            type="password"
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full mb-4 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"
+            required
+          />
+
+          <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Master Key</label>
+          <input
+            type="password"
+            autoComplete="off"
+            value={masterKey}
+            onChange={(e) => setMasterKey(e.target.value)}
+            placeholder="CXG-MK-XXXX-XXXX-XXXX"
+            className="w-full mb-2 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono focus:outline-none focus:border-amber-400"
+            required
+          />
+          <p className="text-[10px] text-slate-500 mb-4">
+            All three credentials are required. Failed attempts are rate-limited.
+          </p>
+
+          {error && (
+            <div className="mb-4 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+              {error}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            className="w-full rounded-lg bg-amber-400 text-slate-900 font-bold py-2.5 text-sm hover:bg-amber-300 transition"
+          >
+            Unlock Admin Panel
+          </button>
+        </form>
+      </div>
+      <SiteFooter />
+    </div>
+  );
+}
+
+function AdminPanel({ onLogout }: { onLogout: () => void }) {
   const [users, setUsers] = useState<User[]>([]);
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
 
@@ -36,10 +193,18 @@ function AdminPanel() {
     <div className="min-h-screen bg-slate-50">
       <SiteNav />
       <div className="mx-auto max-w-7xl px-6 py-12">
-        <header className="mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Internal</span>
-          <h1 className="mt-2 font-display text-4xl font-bold">Admin Panel</h1>
-          <p className="text-brand-muted text-sm mt-1">Manage students, enrollments, and program dates.</p>
+        <header className="mb-12 flex items-start justify-between gap-4">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">Internal</span>
+            <h1 className="mt-2 font-display text-4xl font-bold">Admin Panel</h1>
+            <p className="text-brand-muted text-sm mt-1">Manage students, enrollments, and program dates.</p>
+          </div>
+          <button
+            onClick={onLogout}
+            className="shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-100"
+          >
+            Sign out
+          </button>
         </header>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
