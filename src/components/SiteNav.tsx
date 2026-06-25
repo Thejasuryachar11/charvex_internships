@@ -2,7 +2,7 @@ import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { store } from "@/lib/store";
 import type { User } from "@/lib/types";
-import logo from "@/assets/charvex-logo.png.asset.json";
+import logo from "@/assets/charvex-logo.png";
 
 export function SiteNav() {
   const [user, setUser] = useState<User | null>(null);
@@ -30,7 +30,11 @@ export function SiteNav() {
     <nav className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link to="/" className="flex items-center gap-2">
-          <img src={logo.url} alt="Charvex Global" className="h-9 w-auto" />
+          <img
+  src={logo}
+  alt="Charvex Global"
+  className="h-15 w-auto bg-white rounded-sm p-1"
+/>
           <span className="font-display text-xl font-bold tracking-tight text-obsidian">
             CHARVEX <span className="text-brand-accent">GLOBAL</span>
           </span>

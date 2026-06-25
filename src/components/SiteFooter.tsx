@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/charvex-logo.png.asset.json";
+import logo from "@/assets/charvex-logo.png";
 
 export function SiteFooter() {
   return (
@@ -9,7 +9,11 @@ export function SiteFooter() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <img src={logo.url} alt="Charvex Global" className="h-9 w-auto bg-white rounded-sm p-1" />
+              <img
+  src={logo}
+  alt="Charvex Global"
+  className="h-15 w-auto bg-white rounded-sm p-1"
+/>
               <span className="font-display text-base font-bold tracking-tight">CHARVEX GLOBAL LLP</span>
             </div>
             <p className="text-xs text-white/60 leading-relaxed mb-4">
@@ -27,7 +31,7 @@ export function SiteFooter() {
 
           {/* Programs */}
           <div>
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-white/40 mb-4">Programs</h4>
+            <h4 className="text-[20px] font-bold uppercase tracking-widest text-white/40 mb-4">Programs</h4>
             <ul className="space-y-2 text-sm">
               <li><Link to="/programs" className="text-white/80 hover:text-white transition-colors">All Internships</Link></li>
               <li><Link to="/quiz" className="text-white/80 hover:text-white transition-colors">Aptitude Test</Link></li>
@@ -38,14 +42,14 @@ export function SiteFooter() {
 
           {/* Company */}
           <div>
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-white/40 mb-4">Company</h4>
+            <h4 className="text-[20px] font-bold uppercase tracking-widest text-white/40 mb-4">Company</h4>
             <ul className="space-y-2 text-sm">
               <li><Link to="/contact" className="text-white/80 hover:text-white transition-colors">Contact Us</Link></li>
               <li><Link to="/terms" className="text-white/80 hover:text-white transition-colors">Terms & Conditions</Link></li>
               <li><Link to="/privacy" className="text-white/80 hover:text-white transition-colors">Privacy Policy</Link></li>
               <li>
                 <a href="https://charvexglobal.com" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white transition-colors">
-                  Main Website
+                  Main Website →
                 </a>
               </li>
             </ul>
@@ -53,7 +57,7 @@ export function SiteFooter() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-white/40 mb-4">Get in Touch</h4>
+            <h4 className="text-[20px] font-bold uppercase tracking-widest text-white/40 mb-4">Get in Touch</h4>
             <ul className="space-y-3 text-sm">
               <li>
                 <p className="text-white/40 text-[10px] uppercase tracking-wider mb-1">Email</p>
