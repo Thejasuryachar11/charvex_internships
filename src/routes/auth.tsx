@@ -3,6 +3,7 @@ import { useState } from "react";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { store } from "@/lib/store";
+import { loginUser, registerUser } from "@/lib/user.service";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [{ title: "Login or Register — Charvex Global" }] }),
@@ -24,9 +25,9 @@ function AuthPage() {
           setError("Please fill all required fields.");
           return;
         }
-        await store.register(form);
+        await registerUser(form);
       } else {
-        await store.login(form.email, form.password);
+        await loginUser(form.email, form.password);
       }
       navigate({ to: "/quiz" });
     } catch (err) {
